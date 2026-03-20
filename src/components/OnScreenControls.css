@@ -1,0 +1,31 @@
+.on-screen-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.dpad-mini {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.dpad-mini__button.up,
+.dpad-mini__button.down {
+  left: 50%;
+  width: 46px;
+  height: 56px;
+  transform: translateX(-50%);
+}
+
+.dpad-mini__button.left,
+.dpad-mini__button.right {
+  top: 50%;
+  width: 56px;
+  height: 46px;
+  transform: translateY(-50%);
+}
+
+.dpad-mini__button.up { top: 0; border-radius: 14px 14px 8px 8px; }
+.dpad-mini__button.down { bottom: 0; border-radius: 8px 8px 14px 14px; }
+.dpad-mini__button.left { left: 0; border-radius: 14px 8px 8px 14px; }
+.dpad-mini__button.right { right: 0; border-radius: 8px 14px 14px 8px; }

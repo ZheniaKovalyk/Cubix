@@ -1,0 +1,22 @@
+.display-shell {
+  height: 100%;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.display-shell__title {
+  color: #b7efff;
+  letter-spacing: 0.18rem;
+  font-size: 0.78rem;
+  margin-bottom: 12px;
+}
+
+.display-shell__content {
+  flex: 1;
+  border-radius: 16px;
+  border: 1px solid rgba(168, 255, 248, 0.13);
+  background: rgba(4, 16, 20, 0.48);
+  box-shadow: inset 0 0 20px rgba(72, 229, 255, 0.06);
+  padding: 18px;
+}

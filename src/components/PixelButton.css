@@ -1,0 +1,27 @@
+.pixel-button {
+  width: 100%;
+  border: 1px solid rgba(171, 240, 255, 0.22);
+  background: linear-gradient(180deg, rgba(17, 57, 67, 0.95), rgba(7, 27, 33, 0.95));
+  color: #f2ffff;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  box-shadow: 0 6px 0 rgba(2, 8, 11, 0.9), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.18s ease;
+}
+
+.pixel-button:hover {
+  border-color: rgba(171, 240, 255, 0.65);
+}
+
+.pixel-button.active,
+.pixel-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(2, 8, 11, 0.9), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.pixel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,212 @@
+.handheld-shell {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.handheld-console-scale {
+  transform-origin: center center;
+  will-change: transform;
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.65));
+}
+
+.handheld-console {
+  width: 860px;
+  height: 980px;
+  border-radius: 34px;
+  padding: 20px 22px 22px;
+  background: linear-gradient(145deg, #2e3138 0%, #14161a 48%, #242830 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -14px 30px rgba(0, 0, 0, 0.42),
+    0 24px 55px rgba(0, 0, 0, 0.46);
+  display: flex;
+  flex-direction: column;
+}
+
+.console-top-strip {
+  height: 10px;
+  width: 110px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #101114, #373b45, #0f1013);
+  flex-shrink: 0;
+}
+
+.console-screen-bezel {
+  background: linear-gradient(180deg, #0a0d11 0%, #11161b 100%);
+  border-radius: 24px;
+  padding: 14px 14px 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.5);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.console-branding {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: rgba(200, 213, 235, 0.55);
+  letter-spacing: 0.12rem;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.console-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(161, 255, 248, 0.06), transparent 18%),
+    radial-gradient(circle at top, rgba(115, 244, 255, 0.16), transparent 40%),
+    linear-gradient(180deg, #08252c 0%, #041216 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(170, 255, 246, 0.1),
+    inset 0 0 34px rgba(84, 255, 240, 0.12),
+    0 0 22px rgba(39, 194, 255, 0.08);
+}
+
+.console-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.06), transparent 14%, transparent 86%, rgba(255,255,255,0.03));
+  pointer-events: none;
+}
+
+.console-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0.38;
+}
+
+.console-controls {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.console-controls__left,
+.console-controls__right,
+.console-controls__center {
+  display: flex;
+  justify-content: center;
+}
+
+.dpad {
+  position: relative;
+  width: 145px;
+  height: 145px;
+}
+
+.dpad__button,
+.dpad-mini__button {
+  position: absolute;
+  border: none;
+  background: linear-gradient(145deg, #282d33 0%, #0d0f12 100%);
+  color: #d7e1ff;
+  font-weight: 700;
+  box-shadow: 0 7px 0 #050608, 0 10px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.dpad__button.pressed,
+.dpad-mini__button.pressed,
+.action-button.pressed,
+.console-pill-button.pressed,
+.dpad__button:active,
+.dpad-mini__button:active,
+.action-button:active,
+.console-pill-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #050608, 0 4px 8px rgba(0, 0, 0, 0.24);
+}
+
+.dpad__button.up,
+.dpad__button.down {
+  left: 50%;
+  width: 48px;
+  height: 58px;
+  transform: translateX(-50%);
+}
+
+.dpad__button.left,
+.dpad__button.right {
+  top: 50%;
+  width: 58px;
+  height: 48px;
+  transform: translateY(-50%);
+}
+
+.dpad__button.up { top: -5px; border-radius: 14px 14px 8px 8px; }
+.dpad__button.down { bottom: -5px; border-radius: 8px 8px 14px 14px; }
+.dpad__button.left { left: -7px; border-radius: 14px 8px 8px 14px; }
+.dpad__button.right { right: -7px; border-radius: 8px 14px 14px 8px; }
+
+.console-pill-button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(145deg, #2d313a, #101318);
+  color: #dfe9fb;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  box-shadow: 0 7px 0 #050608, 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+.console-controls__right {
+  gap: 14px;
+  transform: rotate(-16deg);
+}
+
+.action-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #6e7583 0%, #313742 30%, #121419 100%);
+  color: #f3f7ff;
+  font-weight: 700;
+  box-shadow: 0 8px 0 #06070a, 0 14px 18px rgba(0, 0, 0, 0.3);
+}
+
+.speaker-grill {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(9, 10px);
+  justify-content: end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.speaker-grill span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+}
