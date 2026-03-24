@@ -118,7 +118,7 @@ const HandheldConsole = ({
                 onMouseDown={onRotate}
                 onTouchStart={onRotate}
               >
-                A
+                W
               </button>
               <button
                 type="button"
@@ -126,7 +126,7 @@ const HandheldConsole = ({
                 onMouseDown={onDown}
                 onTouchStart={onDown}
               >
-                B
+                S
               </button>
             </div>
           </div>

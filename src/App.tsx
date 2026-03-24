@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import GameOverScreen from './components/GameOverScreen';
 import GameScreen from './components/GameScreen';
 import HandheldConsole from './components/HandheldConsole';
@@ -34,6 +34,7 @@ const App = () => {
   const [pressedControl, setPressedControl] = useState<string | null>(null);
   const [startTimestamp, setStartTimestamp] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
+  const isEndingRef = useRef(false);
 
   useEffect(() => {
     if (musicEnabled) {
@@ -64,6 +65,7 @@ const App = () => {
   const displayBoard = useMemo(() => getOverlayBoard(board, piece), [board, piece]);
 
   const resetGame = () => {
+    isEndingRef.current = false;
     setBoard(createEmptyBoard());
     setPiece(createPiece());
     setNextPiece(createPiece());
@@ -84,9 +86,14 @@ const App = () => {
     return entries;
   };
 
-  const finalizeGame = async (finalBoard: Board, finalLevel: number, finalScore: number, totalTime: number) => {
+  const finalizeGame = (finalBoard: Board, finalLevel: number, finalScore: number, totalTime: number) => {
+    if (isEndingRef.current) return;
+    isEndingRef.current = true;
+
     setBoard(finalBoard);
+    setPaused(false);
     audioManager.playGameOver();
+
     const result: SessionResult = {
       playerName: playerName || 'Player',
       finalScore,
@@ -97,21 +104,40 @@ const App = () => {
 
     const nextBest = Math.max(bestScore, finalScore);
     setBestScore(nextBest);
-    await leaderboardService.saveSession(result);
-    const updatedEntries = await refreshLeaderboard();
-    const leaderboardPosition = updatedEntries.findIndex(
-      (entry) => entry.playerName === result.playerName && entry.finalScore === result.finalScore && entry.survivedTimeMs === result.survivedTimeMs,
-    );
 
     setGameOverData({
       ...result,
       bestScore: nextBest,
-      leaderboardPosition: leaderboardPosition >= 0 ? leaderboardPosition + 1 : undefined,
+      leaderboardPosition: undefined,
     });
     setScreen('game-over');
+
+    void (async () => {
+      try {
+        await leaderboardService.saveSession(result);
+        const updatedEntries = await refreshLeaderboard();
+        const leaderboardIndex = updatedEntries.findIndex(
+          (entry) =>
+            entry.playerName === result.playerName &&
+            entry.finalScore === result.finalScore &&
+            entry.survivedTimeMs === result.survivedTimeMs,
+        );
+
+        setGameOverData((current) => {
+          if (!current) return current;
+          return {
+            ...current,
+            leaderboardPosition: leaderboardIndex >= 0 ? leaderboardIndex + 1 : undefined,
+          };
+        });
+      } catch (error) {
+        console.error('Failed to save game result or refresh leaderboard:', error);
+      }
+    })();
   };
 
-  const lockCurrentPiece = async () => {
+  const lockCurrentPiece = () => {
+    if (isEndingRef.current) return;
     const merged = mergePieceIntoBoard(board, piece);
     const { board: cleanedBoard, clearedRows } = clearFullRows(merged);
     let nextScore = score;
@@ -138,7 +164,7 @@ const App = () => {
     };
 
     if (!isValidMove(cleanedBoard, spawnedPiece)) {
-      await finalizeGame(cleanedBoard, nextLevel, nextScore, elapsedMs);
+      finalizeGame(cleanedBoard, nextLevel, nextScore, elapsedMs);
       return;
     }
 
@@ -148,7 +174,7 @@ const App = () => {
   };
 
   const movePiece = (direction: 'left' | 'right' | 'down') => {
-    if (screen !== 'game' || paused) return;
+    if (screen !== 'game' || paused || isEndingRef.current) return;
     const deltaX = direction === 'left' ? -1 : direction === 'right' ? 1 : 0;
     const deltaY = direction === 'down' ? 1 : 0;
 
@@ -161,7 +187,7 @@ const App = () => {
   };
 
   const rotatePiece = () => {
-    if (screen !== 'game' || paused) return;
+    if (screen !== 'game' || paused || isEndingRef.current) return;
     const rotatedShape = rotateMatrix(piece.shape);
     const kickOffsets = [0, -1, 1, -2, 2];
 
@@ -175,7 +201,7 @@ const App = () => {
   };
 
   useEffect(() => {
-    if (screen !== 'game' || paused) return;
+    if (screen !== 'game' || paused || isEndingRef.current) return;
     const loop = window.setInterval(() => movePiece('down'), dropInterval);
     return () => window.clearInterval(loop);
   }, [screen, paused, dropInterval, board, piece]);
@@ -183,19 +209,19 @@ const App = () => {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
-      if (key === 'a') {
+      if (key === 'a'|| key === 'ф') {
         setPressedControl('left');
         movePiece('left');
       }
-      if (key === 'd') {
+      if (key === 'd'|| key === 'в') {
         setPressedControl('right');
         movePiece('right');
       }
-      if (key === 's') {
+      if (key === 's'|| key === 'і') {
         setPressedControl('down');
         movePiece('down');
       }
-      if (key === 'w') {
+      if (key === 'w'|| key === 'ц') {
         setPressedControl('rotate');
         rotatePiece();
       }
@@ -211,10 +237,14 @@ const App = () => {
     };
   });
 
-  const openLeaderboard = async () => {
+  const openLeaderboard = () => {
     audioManager.playMenuClick();
-    await refreshLeaderboard();
     setScreen('leaderboard');
+
+    void refreshLeaderboard().catch((error) => {
+      console.error('Failed to refresh leaderboard:', error);
+      setLeaderboardEntries([]);
+    });
   };
 
   const startFlow = () => {
